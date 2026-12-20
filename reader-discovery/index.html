@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An independent product strategy case study and interactive reader discovery prototype.">
+<title>The Next Chapter — Reader Discovery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="reader.css">
+<script defer src="reader.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="wordmark" href="../index.html">R / P <span>PRODUCT PORTFOLIO</span></a>
+  <nav><a href="#concept">The concept</a><a href="#prototype">Try it</a><a href="#strategy">Product thinking</a><a href="#measurement">Measurement</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">CONSUMER PRODUCT STRATEGY · READER EXPERIENCE</p>
+      <h1>Find the book<br><em>you didn't know</em><br>you needed.</h1>
+      <p class="hero-lede">A reader discovery concept built around a simple belief: the best recommendation isn't always the most popular book. It's the one that meets a reader where they are.</p>
+      <a class="primary-link" href="#prototype">Find your next read <span>↓</span></a>
+      <p class="hero-note">An independent, illustrative product concept. Not affiliated with or endorsed by Macmillan.</p>
+    </div>
+    <div class="hero-art" aria-label="Illustration of a stack of books">
+      <div class="sun"></div><div class="book book-back"><span>THE ART OF<br>GETTING LOST</span></div>
+      <div class="book book-mid"><span>STORIES<br>THAT STAY</span></div><div class="book book-front"><span>THE NEXT<br>CHAPTER</span></div>
+      <div class="art-caption">A little less scrolling.<br>A little more discovering.</div>
+    </div>
+  </section>
+
+  <section class="intro section-wrap" id="concept">
+    <p class="eyebrow">01 / THE OPPORTUNITY</p>
+    <div class="intro-grid">
+      <h2>Readers don't always<br>know what to search for.</h2>
+      <div><p class="body-large">A reader might know they want to feel hopeful, get completely absorbed, or see the world differently. They may not know the genre, author, or title that will deliver that feeling.</p><p>Traditional discovery often starts with categories, bestseller lists, or past purchases. Those signals can be useful, but they don't always capture the reason someone wants to read in the first place.</p></div>
+    </div>
+    <div class="insight-strip"><span>THE PRODUCT QUESTION</span><strong>What if book discovery started with the reading experience someone is looking for?</strong></div>
+  </section>
+
+  <section class="prototype-section" id="prototype">
+    <div class="section-wrap">
+      <p class="eyebrow">02 / INTERACTIVE CONCEPT</p>
+      <div class="prototype-heading"><div><h2>What are you in the mood for?</h2><p>There are no wrong answers. Start with how you want your next book to make you feel.</p></div><span class="step-label">A READER-FIRST DISCOVERY FLOW</span></div>
+      <form id="discovery-form" class="discovery-panel">
+        <fieldset>
+          <legend><span>01</span> What do you want from your next read?</legend>
+          <div class="choice-grid mood-choices">
+            <label class="choice"><input type="radio" name="mood" value="moved" checked><span class="choice-icon">♡</span><strong>Move me</strong><small>Emotional, human, unforgettable</small></label>
+            <label class="choice"><input type="radio" name="mood" value="think"><span class="choice-icon">✳</span><strong>Make me think</strong><small>Ideas, perspective, real lives</small></label>
+            <label class="choice"><input type="radio" name="mood" value="escape"><span class="choice-icon">↗</span><strong>Let me escape</strong><small>Wonder, imagination, adventure</small></label>
+            <label class="choice"><input type="radio" name="mood" value="hope"><span class="choice-icon">☼</span><strong>Give me hope</strong><small>Warmth, connection, possibility</small></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend><span>02</span> What kind of reading experience sounds right?</legend>
+          <div class="select-grid">
+            <label>My pace<select name="pace"><option value="any">I'm open</option><option value="page-turner">I want a page-turner</option><option value="slow">I want to savor it</option></select></label>
+            <label>My preferred world<select name="world"><option value="any">Surprise me</option><option value="real">Grounded in real life</option><option value="imaginative">A little extraordinary</option></select></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend><span>03</span> What matters most to you?</legend>
+          <div class="check-row">
+            <label><input type="checkbox" name="theme" value="resilience"> Resilience</label>
+            <label><input type="checkbox" name="theme" value="belonging"> Belonging</label>
+            <label><input type="checkbox" name="theme" value="history"> History & real lives</label>
+            <label><input type="checkbox" name="theme" value="relationships"> Relationships</label>
+          </div>
+        </fieldset>
+        <div class="form-actions"><button class="primary-button" type="submit">Show me my next read <span>→</span></button><button class="text-button" type="reset">Start over</button></div>
+      </form>
+      <div id="recommendations" class="recommendations" aria-live="polite" aria-atomic="true">
+        <div class="empty-state"><span>✳</span><p>Your next chapter starts with a feeling.</p><small>Choose what you're in the mood for, then see where it takes you.</small></div>
+      </div>
+      <p class="prototype-disclaimer">Prototype note: recommendations use a small, hand-curated sample catalog and transparent editorial matching rules. They are illustrative—not live personalization, AI-generated recommendations, or a connection to a publisher catalog.</p>
+    </div>
+  </section>
+
+  <section class="section-wrap strategy-section" id="strategy">
+    <p class="eyebrow">03 / PRODUCT THINKING</p>
+    <h2>Designing for the feeling<br>behind the search.</h2>
+    <div class="strategy-grid">
+      <article><span class="number">01</span><h3>Start with reader intent</h3><p>Ask about the experience a reader wants, not just a genre they already know. Make the first step expressive, quick, and low effort.</p></article>
+      <article><span class="number">02</span><h3>Make recommendations explainable</h3><p>Show why a title fits the reader's mood and interests. A recommendation should feel considered, not like an opaque algorithm picked it.</p></article>
+      <article><span class="number">03</span><h3>Keep the reader in control</h3><p>Offer a small set of distinct options, let readers refine their preferences, and make it easy to save, dismiss, or explore something unexpected.</p></article>
+    </div>
+    <div class="product-principle"><span>PRODUCT PRINCIPLE</span><p>Personalization should make discovery feel more human—not make readers feel reduced to a profile.</p></div>
+  </section>
+
+  <section class="measurement-section" id="measurement">
+    <div class="section-wrap">
+      <p class="eyebrow">04 / HOW I'D MEASURE SUCCESS</p>
+      <h2>Did we help someone<br>find a book worth returning to?</h2>
+      <p class="measurement-intro">I'd resist optimizing for clicks alone. The goal is meaningful discovery: helping readers find a title they want to explore, save, and ultimately read.</p>
+      <div class="metric-grid">
+        <article><span>PRIMARY · DISCOVERY</span><strong>Recommendation save rate</strong><p>Share of completed discovery sessions that result in at least one saved title.</p><small>Signals that a recommendation felt relevant enough to keep.</small></article>
+        <article><span>SECONDARY · ENGAGEMENT</span><strong>Recommendation detail rate</strong><p>Share of sessions where a reader opens a title detail or sample.</p><small>Shows whether the recommendation earns a closer look.</small></article>
+        <article><span>GUARDRAIL · EXPERIENCE</span><strong>Discovery completion rate</strong><p>Share of sessions that reach a recommendation without abandoning the flow.</p><small>Helps catch friction or an overly demanding questionnaire.</small></article>
+      </div>
+      <div class="experiment">
+        <div><span class="experiment-label">FIRST EXPERIMENT</span><h3>Editorial discovery vs. mood-led discovery</h3><p>Randomly assign eligible readers to the existing discovery experience or a mood-led flow. Keep catalog, traffic source, and measurement window consistent.</p></div>
+        <div class="hypothesis"><span>HYPOTHESIS — TO TEST</span><p>Starting with reader intent will increase the percentage of discovery sessions that lead to a saved title, without reducing completion.</p></div>
+      </div>
+      <p class="integrity-note"><strong>Evidence boundary:</strong> No reader interviews, live experiment, or performance results are claimed in this concept. The hypothesis and metrics are proposed for validation.</p>
+    </div>
+  </section>
+
+  <section class="section-wrap roadmap-section">
+    <p class="eyebrow">05 / WHAT I'D DO NEXT</p><h2>Prove the need before<br>building the engine.</h2>
+    <div class="roadmap">
+      <div><span>NOW</span><h3>Learn</h3><p>Interview a diverse group of readers. Map how they currently discover books, where they get stuck, and what makes a recommendation feel trustworthy.</p></div>
+      <div><span>NEXT</span><h3>Test</h3><p>Prototype alternative discovery prompts. Test comprehension, relevance, effort, and whether readers understand why a title was suggested.</p></div>
+      <div><span>THEN</span><h3>Scale carefully</h3><p>If the experience earns trust, evaluate richer catalog metadata and recommendation signals. Add AI only where it improves relevance or reduces reader effort.</p></div>
+    </div>
+  </section>
+</main>
+<footer><a href="../index.html">← Back to strategy portfolio</a><span>THE NEXT CHAPTER · INDEPENDENT PRODUCT CONCEPT</span></footer>
+</body>
+</html>
