@@ -33,6 +33,16 @@
     .insight p{font-size:19px;line-height:1.5;margin:0;color:var(--navy);font-weight:650}
     .back-link{display:inline-block;margin:24px 0;text-decoration:none;font-weight:650}
     .fine{font-size:13px;color:var(--muted)}
+    .journey{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:28px 0 18px;counter-reset:journey}
+    .journey-stage{position:relative;background:white;border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:8px;padding:18px 14px;min-width:0}
+    .journey-stage:before{counter-increment:journey;content:"0" counter(journey);display:block;color:var(--teal);font-size:12px;font-weight:800;letter-spacing:.1em;margin-bottom:14px}
+    .journey-stage:not(:last-child):after{content:"→";position:absolute;right:-13px;top:42%;z-index:1;color:var(--teal);font-size:20px;font-weight:800;background:#f7f8fa;width:16px;text-align:center}
+    .journey-stage h3{font-size:17px;margin:0 0 8px;color:var(--navy)}
+    .journey-stage p{font-size:13px;line-height:1.45;margin:0 0 12px}
+    .journey-stage small{display:block;color:var(--muted);font-size:11px;font-weight:750;letter-spacing:.06em;text-transform:uppercase}
+    .journey-note{background:#f1f5f6;border-radius:8px;padding:16px 18px;font-size:14px;margin-top:18px}
+    @media(max-width:760px){.journey{grid-template-columns:1fr 1fr}.journey-stage:not(:last-child):after{display:none}}
+    @media(max-width:480px){.journey{grid-template-columns:1fr}.journey-stage{padding:16px}}
     @media(max-width:760px){.case-grid,.signal-list,.steps{grid-template-columns:1fr 1fr}.case-hero{padding:48px 0}.metric-grid{grid-template-columns:1fr 1fr}}
     @media(max-width:480px){.case-wrap{padding:0 16px}.case-grid,.signal-list,.steps,.metric-grid{grid-template-columns:1fr}}
   </style>
@@ -102,6 +112,22 @@
         </article>
       </div>
       <p>This informed priorities around discoverability, developer onboarding, and self-service. The goal was to reduce the effort required to consume shared capabilities—not simply to increase the number of APIs available.</p>
+    </div>
+  </section>
+
+  <section class="case-section">
+    <div class="case-wrap">
+      <p class="eyebrow">A DEVELOPER ADOPTION LENS</p>
+      <h2>Make adoption visible from first search to repeat use.</h2>
+      <p>The documentation and portal improvements addressed an important part of the experience. To understand whether the whole platform is getting easier to use, I'd look at the journey end to end:</p>
+      <div class="journey" aria-label="Proposed API adoption journey with five stages: discover, evaluate, access, integrate, and operate">
+        <article class="journey-stage"><h3>Discover</h3><p>Can a team find the API or shared capability it needs?</p><small>Signal: search-to-discovery</small></article>
+        <article class="journey-stage"><h3>Evaluate</h3><p>Can developers understand its purpose, fit, requirements, and constraints?</p><small>Signal: documentation engagement</small></article>
+        <article class="journey-stage"><h3>Access</h3><p>Can an eligible team get the access and credentials needed to begin?</p><small>Signal: time to access</small></article>
+        <article class="journey-stage"><h3>Integrate</h3><p>Can the team make its first successful call and complete an integration?</p><small>Signal: time to first success</small></article>
+        <article class="journey-stage"><h3>Operate</h3><p>Does the integration remain reliable, useful, and actively consumed?</p><small>Signal: repeat usage</small></article>
+      </div>
+      <div class="journey-note"><strong>How I'd use it:</strong> Pair each stage with a small set of behavioral measures and developer feedback. Look for where teams stall, then prioritize the biggest sources of friction. This is a proposed measurement model—not a claim that every stage was instrumented in the work described above.</div>
     </div>
   </section>
 
